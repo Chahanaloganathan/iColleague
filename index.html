@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>iColleague - Company Virtual Assistant</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f7;
+            text-align: center;
+        }
+
+        .chatbox {
+            width: 420px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 85%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+        }
+
+        #response {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<h2>iColleague – ABC Tech Solutions Pvt. Ltd.</h2>
+
+<div class="chatbox">
+    <input type="text" id="query" placeholder="Ask HR or Admin related queries...">
+    <br>
+    <button onclick="getResponse()">Ask</button>
+
+    <div id="response"></div>
+</div>
+
+<script>
+function getResponse() {
+    let query = document.getElementById("query").value.toLowerCase();
+    let response = "";
+
+    if(query.includes("hr")) {
+        response = "HR Contact: hr@abctech.com | Ext: 102";
+    }
+    else if(query.includes("leave")) {
+        response = "Leave Policy: Apply leave through HRMS portal at least 1 day in advance.";
+    }
+    else if(query.includes("it")) {
+        response = "IT Support: itsupport@abctech.com | Ext: 205";
+    }
+    else if(query.includes("office timing")) {
+        response = "Office Timing: 9:30 AM to 6:30 PM (Mon–Fri)";
+    }
+    else if(query.includes("payroll")) {
+        response = "Payroll queries are handled on the 25th of every month by HR.";
+    }
+    else {
+        response = "Sorry, information not available. Please contact HR.";
+    }
+
+    document.getElementById("response").innerText = response;
+}
+</script>
+
+</body>
+</html>
